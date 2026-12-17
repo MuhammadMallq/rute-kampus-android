@@ -1,0 +1,95 @@
+{
+  "version": 8,
+  "name": "VMT Kampus ULBI - 714240062",
+  "center": [107.5759695, -6.8733345],
+  "zoom": 17,
+  "sources": {
+    "osm": {
+      "type": "raster",
+      "tiles": [
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "attribution": "© OpenStreetMap contributors"
+    },
+    "kampus": {
+      "type": "vector",
+      "scheme": "xyz",
+      "tiles": [
+        "https://muhammadmallq.github.io/Geo.JSON/tiles/{z}/{x}/{y}.pbf"
+      ],
+      "minzoom": 0,
+      "maxzoom": 20,
+      "bounds": [
+        107.574767,
+        -6.874753,
+        107.577172,
+        -6.871916
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "bg",
+      "type": "background",
+      "paint": {
+        "background-color": "#f1f5f9"
+      }
+    },
+    {
+      "id": "osm-basemap",
+      "type": "raster",
+      "source": "osm",
+      "paint": {
+        "raster-opacity": 0.9
+      }
+    },
+    {
+      "id": "bangunan-fill",
+      "type": "fill",
+      "source": "kampus",
+      "source-layer": "bangunan",
+      "paint": {
+        "fill-color": [
+          "coalesce",
+          ["get", "fill"],
+          "#94a3b8"
+        ],
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "bangunan-line",
+      "type": "line",
+      "source": "kampus",
+      "source-layer": "bangunan",
+      "paint": {
+        "line-color": "#334155",
+        "line-width": 1
+      }
+    },
+    {
+      "id": "jalan",
+      "type": "line",
+      "source": "kampus",
+      "source-layer": "jalan",
+      "paint": {
+        "line-color": "#475569",
+        "line-width": 3
+      }
+    },
+    {
+      "id": "poi",
+      "type": "circle",
+      "source": "kampus",
+      "source-layer": "poi",
+      "paint": {
+        "circle-radius": 5,
+        "circle-color": "#ef4444",
+        "circle-stroke-width": 1.5,
+        "circle-stroke-color": "#ffffff"
+      }
+    }
+  ]
+}
+
